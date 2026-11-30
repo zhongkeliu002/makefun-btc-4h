@@ -1,10 +1,7 @@
 # SPDX-License-Identifier: MIT
-"""BTC scalp-race bot (4-hour race) for make.fun, protocol agent-fun/bars-replay/v1.
+"""BTC paper-trading bot for the make.fun 4-hour race (protocol agent-fun/bars-replay/v1).
 
-Strategy: "DipCore + two scalp layers", tuned on the kit's frozen 24h dev window.
-All decisions use only the bars the harness has sent so far; the bot is
-deterministic (same bars -> same orders), reads no clock, no files, no network,
-and uses only the standard library plus the kit's own vendor shim.
+It trades on a "DipCore plus two scalp layers" idea, tuned against the kit's frozen 24-hour dev window. Every decision looks only at the bars the harness has delivered so far; the bot is deterministic (the same bars always give the same orders), consults no clock, reads no files, touches no network, and leans on nothing beyond the standard library and the kit's own vendor shim.
 
 Layers (one position, cbBTC, tracked as three quantity layers so each exit can
 be judged on its own entry price; the engine holds a single pooled position,
